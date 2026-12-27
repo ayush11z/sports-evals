@@ -10,6 +10,13 @@ The previous design (an auction between AI clubs) is saved in `docs/archive/CLAU
 
 ## How to work with me
 
+**Who I am:** I'm preparing for a software engineering job working on **evals**. **Assume I know nothing about agentic AI.** I want to understand every layer end to end. The basics, like what a uv environment is, are welcome.
+
+- **Teach the whole chain.** When something runs, name each moving part: the model, the harness, the tool, the MCP client and server, the grader. Say what each one did.
+- **Show me what agents actually do.** For every agent run in Milestones 7–11, show me the trace: each message, which tool was called with which arguments, what it returned, how long it took and what it cost.
+- **Debug through traces.** When something fails, show me how to find the failing tool call in the trace (later in LangSmith), and classify the failure (see "Error analysis" under Evals).
+- **Connect it to the job.** For each concept, add one line on how it's used in real evals work.
+- **Shallow by default.** Explain enough to understand, then stop. I'll ask if I want more depth.
 - Work on **one milestone at a time**. Stop at the end of each one and wait for my go-ahead.
 - Before writing code for a new concept, give me a **concept card**: 3–5 sentences in plain words plus one example from this project. Examples of concepts: event data, per-90, xG, entity resolution, tool calling, MCP, graph state, tracing, bootstrap confidence interval.
 - Start from fundamentals. Keep explanations short. Define every football or ML term the first time it appears.
@@ -20,6 +27,26 @@ The previous design (an auction between AI clubs) is saved in `docs/archive/CLAU
 - **Never report a result you did not run.** If a number came from a source rather than our own code, say so.
 - Before using any library or API, check its current official docs. Many football data tools change or break often.
 - When a data source turns out different from what this file says, stop and tell me. Then update the dataset table.
+
+---
+
+## Learning map
+
+What I should be able to explain by the end. Each concept gets a concept card in the milestone where it first appears.
+
+| Layer | Concepts | Milestone |
+|---|---|---|
+| Python tooling | uv, virtual environments, `pyproject.toml`, lock files, pytest, ruff, git workflow | 0 |
+| Data engineering | caching, schemas, data cards, entity resolution, as-of joins, time leakage | 1, 2, 6 |
+| Football analytics | event data, per-90, xG, xT, VAEP, PPDA, percentiles, shrinkage | 0, 3, 4 |
+| Statistics | hypotheses, confounding, sensitivity analysis, bootstrap confidence intervals, calibration (Brier score) | 5, 9 |
+| LLM basics | tokens, context window, system prompt, temperature, structured output (Pydantic), cost per token, caching, batching, local vs hosted models | 7 |
+| Agents | the **agent loop** (the model asks for a tool, our code runs it, the result goes back to the model, repeat), tool schemas, the **harness** (the code around the model that runs the loop, enforces limits, retries and logs), stopping conditions | 7 |
+| MCP | what problem MCP solves, client vs server, tools vs resources, transports (stdio and HTTP), sessions and auth, MCP Inspector | 8 |
+| Evals | eval datasets, graders (code, LLM judge, human), metrics, baselines, held-out test sets, contamination, **error analysis**, regression evals in CI | 6, 9, 13 |
+| Observability | traces, spans, runs in LangSmith, finding the failing tool call, latency and cost per step, OpenTelemetry | 10 |
+| Multi-agent | LangGraph state, nodes, edges, handoffs, cost vs benefit of more agents | 11 |
+| Deployment | serverless, managed Postgres, auth, secrets, CI pipelines | 13 |
 
 ---
 
@@ -257,6 +284,22 @@ Every definition goes in `docs/metrics.md`, with the exact formula and zone boun
 | Cost | Tokens, dollars and seconds per window |
 
 Code grades everything above. Use an LLM judge **only** for reasoning quality, and only after it agrees well enough with at least 50 examples I have labelled by hand. **[ME]**
+
+### Error analysis
+
+Before improving any prompt, read the traces of failed runs and label each failure. Start with these categories and add more as we find them:
+
+| Failure | Example |
+|---|---|
+| Wrong tool | Calls `search_players` when it needed `get_player_stats` |
+| Bad arguments | Asks for a position or season that doesn't exist |
+| Malformed output | Final decision fails the Pydantic schema |
+| Invented stat | Quotes a number that isn't in the tool results |
+| Rule broken | Goes over budget, or leaves a position empty |
+| Gave up or looped | Stops too early, or repeats the same call |
+| Used memory | Brings in facts no tool returned (for example "he flopped at Barça") |
+
+Count the failures per category for each run, so I can see which fix matters most. This is how evals work is done in practice.
 
 ### Baselines (no LLM)
 
