@@ -1,0 +1,33 @@
+{
+  "built_at": "2026-12-27T13:48:49+00:00",
+  "row_counts": {
+    "sb_events": 3129742,
+    "sb_lineups": 36002,
+    "sb_matches": 866,
+    "tm_appearances": 1894350,
+    "tm_club_games": 177916,
+    "tm_clubs": 796,
+    "tm_competitions": 65,
+    "tm_countries": 124,
+    "tm_game_events": 1274469,
+    "tm_game_lineups": 3179016,
+    "tm_games": 88958,
+    "tm_national_teams": 124,
+    "tm_player_valuations": 656301,
+    "tm_players": 50149,
+    "tm_transfers": 175165,
+    "wy_coaches": 208,
+    "wy_competitions": 7,
+    "wy_events": 3251294,
+    "wy_lineups": 74098,
+    "wy_matches": 1941,
+    "wy_players": 3603,
+    "wy_substitutions": 11097,
+    "wy_teams": 142
+  },
+  "raw_checksums": {
+    "transfermarkt-datasets.zip": "ae2270f7820e09329c423a12562f4494e237d0dc1a4624cff21df050e79d5a18",
+    "wyscout/events.zip": "877e015b716ffdeea18f04418e3f24fed307ed03c37ff305cabe1f47c4822a45",
+    "wyscout/matches.zip": "c8f92bb7533e5c127e043cee764c991b5c25b4f5e70a65be931baae0b1765ce9"
+  }
+}

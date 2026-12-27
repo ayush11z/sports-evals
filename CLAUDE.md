@@ -92,7 +92,7 @@ Status: **Verified** means checked by running code on 2026-12-27. **Unverified**
 | Source | What it has | Coverage | Licence and terms | Status |
 |---|---|---|---|---|
 | **StatsBomb Open Data** (`statsbombpy`, or raw JSON on GitHub) | Full event data: passes, carries, pressures, duels, shots with `statsbomb_xg`, freeze frames, lineups. Some seasons also have 360 data | Barça La Liga 2004/05–2020/21 (Messi's matches only). **Complete leagues for 2015/16: La Liga (380 matches), Premier League (380), Serie A (380), Ligue 1 (377).** Bundesliga 2015/16 and 2023/24 are **Leverkusen only**. Ligue 1 2021–23 is PSG only. Also World Cup 2018/2022, Euro 2020/2024, Copa América 2024, AFCON 2023 | Free for non-commercial use under StatsBomb's user agreement. You must credit StatsBomb (with the logo where possible). Commercial use needs permission | **Verified** (match counts and event types) |
-| **Wyscout public dataset** (Pappalardo et al. 2019, figshare) | Event data for every team: passes, duels, shots, fouls, "others on the ball", with tags. **No xG, no pressure events.** Includes players, teams, coaches and a player ranking | 2017/18 Spain, England, Italy, Germany, France (all matches), World Cup 2018, Euro 2016 | **CC BY 4.0**. Cite the Scientific Data paper | Unverified (from the paper; not downloaded yet) |
+| **Wyscout public dataset** (Pappalardo et al. 2019, figshare) | Event data for every team: passes, duels, shots, fouls, "others on the ball", with tags. **No xG, no pressure events.** Includes players, teams, coaches and a player ranking | 2017/18 Spain, England, Italy, Germany, France (all matches), World Cup 2018, Euro 2016 | **CC BY 4.0** per the paper (figshare's API lists none). Cite the Scientific Data paper | **Verified** (loaded 2026-12-27: 1,941 matches, 3.25M events, Bundesliga included) |
 | **transfermarkt-datasets** (dcaribou; GitHub, Kaggle `davidcariboo/player-scores`) | 12 tables: players (birth date, position, foot, height), appearances (minutes, goals, assists, cards per game), games (including **manager names and formations for every club**), transfers (**with fees**), market values over time, lineups, events | Appearances **2012-07-03 to 2026-06-28**. Valuations from 2000 to 2026-06-12. 65 competitions. **Updates paused, frozen at 6 July 2026.** 100 Barça transfers with a fee in 2014–2021 | The repo is labelled **CC0**, but Transfermarkt has claimed copyright over its data. **Use locally, never commit or republish raw data** | **Verified** (downloaded, dates and columns checked) |
 | **ClubElo** (`api.clubelo.com` CSV) | Daily Elo rating for each club, a measure of team strength | Most European leagues, decades back | Terms not confirmed | Unverified |
 
@@ -125,7 +125,7 @@ Status: **Verified** means checked by running code on 2026-12-27. **Unverified**
 | `socceraction` | SPADL format and action-value models (**xT**, **VAEP**). Not actively developed; supports Python up to 3.12 |
 | `mplsoccer` | Pitch plots, radars and pizza charts |
 | `soccerdata` | Scrapers for many sites. Breaks when the sites change, so use it only where the terms allow |
-| `duckdb` or SQLite | Local analytics database |
+| `duckdb`, `pandas`, `pyarrow` | Local analytics database, tables in Python, Parquet files (installed in Milestone 1) |
 
 ### Data rules
 
@@ -333,7 +333,7 @@ Count the failures per category for each run, so I can see which fix matters mos
 | Job | Choice |
 |---|---|
 | Language | Python, `uv`, Pydantic, pytest, ruff |
-| Data | pandas, DuckDB or SQLite locally, Postgres (Neon) when deployed |
+| Data | Parquet files + DuckDB locally (analysis), Postgres (Neon) when deployed (app state) |
 | Football | statsbombpy, kloppy, socceraction, mplsoccer (each one after I approve it) |
 | Agents | LangGraph |
 | Tools | FastMCP |
