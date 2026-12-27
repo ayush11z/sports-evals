@@ -1,5 +1,5 @@
 # Raw and processed data: never commit (licences, size). Repo is public.
-data/
+/data/
 *.csv.gz
 *.zip
 *.parquet
