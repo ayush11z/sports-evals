@@ -21,8 +21,9 @@ The previous design (an auction between AI clubs) is saved in `docs/archive/CLAU
 - Before writing code for a new concept, give me a **concept card**: 3–5 sentences in plain words plus one example from this project. Examples of concepts: event data, per-90, xG, entity resolution, tool calling, MCP, graph state, tracing, bootstrap confidence interval.
 - Start from fundamentals. Keep explanations short. Define every football or ML term the first time it appears.
 - Keep each change small enough to review. Tell me **which file to read first** and what to look for.
-- Leave the pieces marked **[ME]** for me to write. Give me a stub, a failing test and a hint, not the answer.
-- At the end of each milestone, ask me 2–3 **check questions** about what we built. I answer them in `docs/LEARNING.md` in my own words. **[ME]**
+- **Claude writes all the code.** My job is to understand it, not type it. After each step, explain what was built and how it connects to the rest.
+- **[ME] marks a decision, not code:** a formula, a label set or a policy. Claude proposes it with reasons; I approve or change it.
+- At the end of each milestone, give a short recap of what we built and how the pieces fit together.
 - Ask before adding a dependency, a paid service, a new data source or anything outside the current milestone.
 - **Never report a result you did not run.** If a number came from a source rather than our own code, say so.
 - Before using any library or API, check its current official docs. Many football data tools change or break often.
@@ -141,7 +142,7 @@ The sources don't share player IDs. StatsBomb, Wyscout, Transfermarkt and ClubEl
 
 - First look for an existing **crosswalk** (a ready-made table linking IDs between sources). Only build our own if none exists.
 - Match on normalised name + date of birth + club + season. Score each match and send unclear matches to a review file.
-- **[ME]** Review the unclear matches, and write the test cases for tricky names (accents, nicknames, players with the same name).
+- Write test cases for tricky names (accents, nicknames, players with the same name). **[ME]** I spot-check the unclear matches Claude flags.
 - Track the match rate per source. An unmatched star player is a bug.
 
 ---
@@ -194,9 +195,9 @@ Compute these for Barça for each manager (StatsBomb), and for every team in 201
 
 Every definition goes in `docs/metrics.md`, with the exact formula and zone boundaries. Check them against published definitions.
 
-**[ME] Manager style profile.** Turn the team metrics into a vector for each manager (standardised scores), and write a short justification of each choice.
+**[ME] Manager style profile.** Turn the team metrics into a vector for each manager (standardised scores). Claude proposes the metrics and justifies each one; I approve.
 
-**[ME] Player-style fit score.** Define how to score a player's profile against a manager's style vector, for example as a weighted similarity. Write down **beforehand** what result would prove it useless.
+**[ME] Player-style fit score.** Define how to score a player's profile against a manager's style vector, for example as a weighted similarity. Write down **beforehand** what result would prove it useless. Claude proposes; I approve.
 
 ### Outcome metrics (the ground truth for a transfer)
 
@@ -208,7 +209,7 @@ Every definition goes in `docs/metrics.md`, with the exact formula and zone boun
 | Stayed 2+ years, or resale fee | Retention and money recovered |
 | Team results with and without the player | Very noisy. Use it as a supporting number only |
 
-**[ME] Success score.** Combine these into one documented formula. Then test how much the rankings change when the weights change (**sensitivity analysis**).
+**[ME] Success score.** Combine these into one documented formula (Claude proposes; I approve). Then test how much the rankings change when the weights change (**sensitivity analysis**).
 
 ---
 
@@ -217,7 +218,7 @@ Every definition goes in `docs/metrics.md`, with the exact formula and zone boun
 1. **A window** is a season plus summer or winter, for example "summer 2017". It has an **as-of date**, such as 2017-07-01.
 2. **What the agents see:** Barça's squad and contracts on the as-of date, the manager and his style profile up to that date, a budget, and stats and market values **up to the as-of date only**.
 3. **Candidates for each position:** the player Barça actually signed, plus similar players from the big five leagues (same position, similar age and market value on the as-of date). Built by code and seeded.
-4. **A vs B pairs [ME]:** a hand-picked list of real alternatives from public reporting, each with a source link.
+4. **A vs B pairs [ME]:** a hand-picked list of real alternatives from public reporting, each with a source link. Claude drafts it; I check it.
 5. **What the agents output:** a ranked list of candidates for each position need, buy and sell decisions within budget, a **probability of success** for each choice, and the stats behind each decision.
 6. **Grading:** code compares the output with the outcome metrics from the following seasons.
 
@@ -283,7 +284,7 @@ Every definition goes in `docs/metrics.md`, with the exact formula and zone boun
 | Robustness | Change a stat slightly: does the decision change in a sensible direction? |
 | Cost | Tokens, dollars and seconds per window |
 
-Code grades everything above. Use an LLM judge **only** for reasoning quality, and only after it agrees well enough with at least 50 examples I have labelled by hand. **[ME]**
+Code grades everything above. Use an LLM judge **only** for reasoning quality, and only after it agrees well enough with at least 50 examples labelled by a human. **[ME]** This is the one task worth doing myself: a judge checked against Claude's own labels isn't an independent check.
 
 ### Error analysis
 
@@ -355,7 +356,7 @@ src/desk/
   baselines/   non-LLM pickers
   evals/       metrics, runner, reports
 configs/       windows, budgets, experiments
-docs/          metrics.md, data_cards/, LEARNING.md, archive/
+docs/          metrics.md, data_cards/, archive/
 notebooks/     exploration only, never imported by src
 tests/
 web/           report page
@@ -376,7 +377,7 @@ Each milestone lists **what you'll learn**, then **done when**.
 - Learn: caching, schemas, data provenance (recording where data came from).
 - Done when: row counts match the data cards, and tests pass offline.
 
-**2. Entity resolution.** Link players and clubs across the sources. **[ME]** Review unclear matches and write the tricky test cases.
+**2. Entity resolution.** Link players and clubs across the sources. **[ME]** I spot-check the unclear matches.
 - Learn: fuzzy matching, precision vs recall in record linkage.
 - Done when: every Barça squad player from 2014 to 2021 is linked, and the match rate is reported.
 
@@ -384,11 +385,11 @@ Each milestone lists **what you'll learn**, then **done when**.
 - Learn: per-90, xG, xT and VAEP, why shrinkage matters.
 - Done when: the top 10 per position in 2015/16 La Liga makes football sense to me.
 
-**4. Manager style profiles.** Team style metrics and a vector for each manager. **[ME]** Write the style vector.
+**4. Manager style profiles.** Team style metrics and a vector for each manager. **[ME]** I approve the style vector.
 - Learn: PPDA, field tilt, standardising features.
 - Done when: the differences between Guardiola, Luis Enrique, Valverde and Koeman match what I know about them, in a plot.
 
-**5. Outcomes and fit analysis.** The success score **[ME]**, the fit score **[ME]**, and the first real finding: does fit predict success?
+**5. Outcomes and fit analysis.** The success score and fit score (**[ME]** I approve both), and the first real finding: does fit predict success?
 - Learn: confounding, sensitivity analysis, writing down the hypothesis first.
 - Done when: a short write-up with real numbers and confidence intervals, including a null result if that's what we find.
 
@@ -396,7 +397,7 @@ Each milestone lists **what you'll learn**, then **done when**.
 - Learn: time leakage, train/test splits over time.
 - Done when: one command grades every baseline on every window, and the leakage tests pass.
 
-**7. Raw tool calling.** **[ME]** One agent, one loop, no framework.
+**7. Raw tool calling.** One agent, one loop, no framework, so every message is visible.
 - Learn: the messages between the model and the code, tool schemas.
 - Done when: I can explain each message, and the agent completes one window.
 
@@ -437,7 +438,7 @@ Each milestone lists **what you'll learn**, then **done when**.
 | One comparison on the held-out test windows only | Claude Sonnet 5.5 | about $3 |
 | LLM judge | Claude Haiku 5.5 | under $1 |
 
-- Keep a **spend ledger** (a file recording every paid call's tokens and cost). The runner refuses to start once the total would pass $15. I also set a spend limit in the Claude Console as a backup. **[ME]**
+- Keep a **spend ledger** (a file recording every paid call's tokens and cost). The runner refuses to start once the total would pass $15. **[ME]** I also set a spend limit in the Claude Console as a backup.
 - Keep every Haiku request **under 100k input tokens**. Above that, Haiku 5.5's price goes up 5×. Tools return small, trimmed results, never whole tables.
 - Use the Batch API (half price) and prompt caching for all paid eval runs.
 - Check prices in the official pricing docs before each paid run. Never rely on the numbers in this file.
