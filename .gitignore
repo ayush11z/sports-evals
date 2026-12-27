@@ -1,0 +1,26 @@
+# Raw and processed data: never commit (licences, size). Repo is public.
+data/
+*.csv.gz
+*.zip
+*.parquet
+*.sqlite
+*.duckdb
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
