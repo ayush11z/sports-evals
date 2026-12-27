@@ -8,7 +8,7 @@ import duckdb
 
 from desk.data.paths import DB_PATH, PROCESSED_DIR
 
-PREFIXES = {"statsbomb": "sb", "transfermarkt": "tm", "wyscout": "wy"}
+PREFIXES = {"statsbomb": "sb", "transfermarkt": "tm", "wyscout": "wy", "links": "link"}
 
 
 def create_views() -> list[str]:

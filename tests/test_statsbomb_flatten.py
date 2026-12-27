@@ -84,6 +84,7 @@ def test_lineups_one_row_per_position_spell():
                 {
                     "player_id": 1,
                     "player_name": "Player One",
+                    "jersey_number": 3,
                     "positions": [
                         {"position": "Left Back", "from": "00:00", "to": "60:00"},
                         {"position": "Left Wing", "from": "60:00", "to": None},
@@ -96,3 +97,4 @@ def test_lineups_one_row_per_position_spell():
     rows = flatten_lineups(99, lineups)
     assert len(rows) == 3
     assert rows[2]["position"] is None  # unused sub still listed, with no position
+    assert rows[0]["jersey_number"] == 3

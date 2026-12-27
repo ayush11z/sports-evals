@@ -17,6 +17,8 @@ from desk.data import db, statsbomb, transfermarkt, wyscout
 from desk.data.download import sha256
 from desk.data.paths import DB_PATH, MANIFEST_PATH
 
+SOURCES = ["statsbomb", "transfermarkt", "wyscout"]
+
 
 def raw_checksums() -> dict[str, str]:
     """Checksums of the big raw files (StatsBomb is thousands of small files, so skipped)."""
@@ -42,6 +44,12 @@ def build(sources: list[str], other_leagues: bool) -> None:
         wyscout.build()
 
     views = db.create_views()
+    write_manifest()
+    print(f"{len(views)} views in {DB_PATH.name}; manifest written to {MANIFEST_PATH.name}")
+
+
+def write_manifest() -> None:
+    """Record every table's row count and the raw files' checksums."""
     manifest = {
         "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "row_counts": db.row_counts(),
@@ -49,7 +57,6 @@ def build(sources: list[str], other_leagues: bool) -> None:
     }
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"{len(views)} views in {DB_PATH.name}; manifest written to {MANIFEST_PATH.name}")
 
 
 def check() -> int:
@@ -68,13 +75,13 @@ def check() -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--source", choices=list(db.PREFIXES), action="append")
+    parser.add_argument("--source", choices=SOURCES, action="append")
     parser.add_argument("--other-leagues", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.check:
         raise SystemExit(check())
-    build(args.source or list(db.PREFIXES), args.other_leagues)
+    build(args.source or SOURCES, args.other_leagues)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@
 - **Appearances** (one row per player per game: minutes, goals, assists, cards) from **2012-07-03**. The big-five leagues start in August 2012.
 - La Liga: 380 games in every season from 2012/13 to 2025/26.
 - **Games** include each club's manager name and formation.
-- **Transfers** from 1993, with fees. Barça has 100 transfers with a fee in 2014–2021.
+- **Transfers** from 1993, with fees. FC Barcelona (`club_id` 131) has 68 transfers with a fee in 2014–2021.
+- **Filter clubs by `club_id`, never by name:** searching "Barcelona" also matches RCD Espanyol Barcelona (`club_id` 714).
 
 ## Known gaps and traps
 

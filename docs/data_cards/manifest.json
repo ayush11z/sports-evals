@@ -1,6 +1,9 @@
 {
-  "built_at": "2026-12-27T13:48:49+00:00",
+  "built_at": "2026-12-27T14:02:23+00:00",
   "row_counts": {
+    "link_clubs": 126,
+    "link_matches": 2471,
+    "link_players": 4481,
     "sb_events": 3129742,
     "sb_lineups": 36002,
     "sb_matches": 866,

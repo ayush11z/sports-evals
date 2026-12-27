@@ -111,6 +111,7 @@ def flatten_lineups(match_id: int, lineups: list[dict]) -> list[dict]:
                         "player_id": p["player_id"],
                         "player": p["player_name"],
                         "nickname": p.get("player_nickname"),
+                        "jersey_number": p.get("jersey_number"),
                         "country": (p.get("country") or {}).get("name"),
                         "position": pos.get("position"),
                         "from_time": pos.get("from"),
