@@ -298,7 +298,7 @@ Code grades everything above. Use an LLM judge **only** for reasoning quality, a
 | Hosting | Vercel for the MCP server and web page; a worker on Render or Railway for long runs |
 | CI | GitHub Actions |
 
-Keep the model provider behind one small interface so models can be swapped. Check the current docs before using any of these.
+Keep the model provider behind one small interface so models can be swapped. Build against a local Ollama model first and switch to Claude only for real evals; the local-vs-Claude gap is a finding worth reporting. Check the current docs before using any of these.
 
 ## Suggested layout
 
@@ -384,8 +384,22 @@ Each milestone lists **what you'll learn**, then **done when**.
 
 ## Cost and safety
 
+**Total budget for paid LLM calls across the whole project: $15.** Everything else uses free tiers.
+
+| Phase | Model | Planned cost |
+|---|---|---|
+| Development and debugging (Milestones 7–11) | Local model through Ollama (for example `qwen2.5:14b-instruct`) | $0 |
+| CI | Fake model or local model | $0 |
+| Real evals (about 3 full runs) | Claude Haiku 5.5, with prompt caching and the Batch API | about $5 |
+| One comparison on the held-out test windows only | Claude Sonnet 5.5 | about $3 |
+| LLM judge | Claude Haiku 5.5 | under $1 |
+
+- Keep a **spend ledger** (a file recording every paid call's tokens and cost). The runner refuses to start once the total would pass $15. I also set a spend limit in the Claude Console as a backup. **[ME]**
+- Keep every Haiku request **under 100k input tokens**. Above that, Haiku 5.5's price goes up 5×. Tools return small, trimmed results, never whole tables.
+- Use the Batch API (half price) and prompt caching for all paid eval runs.
+- Check prices in the official pricing docs before each paid run. Never rely on the numbers in this file.
 - Set a maximum spend, number of calls and time per window. Stop cleanly when one is reached.
-- Print an estimated cost before any eval run, and ask me before a large one.
+- Print an estimated cost before **every** paid run and wait for my OK.
 - Unit tests use a fake model and never call a paid API.
 - Trace development runs in full, but only a sample of bulk eval runs, to stay within the free tier.
 - Keep secrets in environment variables. Commit only `.env.example`.
